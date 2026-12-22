@@ -18,6 +18,14 @@ on:
         description: 'SSH connection to Actions'
         required: false
         default: 'false'
+      config_file:
+        description: '选择编译配置文件'
+        required: true
+        default: 'im.config'
+        type: choice
+        options:
+          - im.config
+          - imv2.config
 #  schedule:
 #    - cron: 5 5 2,15 * *
 
@@ -105,7 +113,14 @@ jobs:
 
     - name: 加载config & DIY_P2_SH
       run: |
-        [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
+        # 动态匹配用户在页面上手动选择的配置文件，如果没选则默认 im.config
+        SELECTED_CONFIG="${{ github.event.inputs.config_file }}"
+        if [ -z "$SELECTED_CONFIG" ]; then
+          SELECTED_CONFIG="im.config"
+        fi
+        echo "正在使用配置文件: $SELECTED_CONFIG"
+        
+        [ -e "$SELECTED_CONFIG" ] && mv "$SELECTED_CONFIG" openwrt/.config
         chmod +x $DIY_P2_SH
         cd openwrt
         $GITHUB_WORKSPACE/$DIY_P2_SH
