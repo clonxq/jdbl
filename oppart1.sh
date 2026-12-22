@@ -65,16 +65,13 @@ git clone https://github.com/nikkinikki-org/OpenWrt-nikki.git package/OpenWrt-ni
 git clone https://github.com/tty228/luci-app-wechatpush.git package/luci-app-wechatpush
 #git clone  https://github.com/gdy666/luci-app-lucky.git package/lucky
 #git clone https://github.com/sirpdboy/luci-app-advanced.git package/luci-app-advanced
-find ./ | grep Makefile | grep v2ray-geodata | xargs rm -f
-find ./ | grep Makefile | grep mosdns | xargs rm -f
+rm -rf feeds/packages/net/v2ray-geodata
 git clone https://github.com/sbwml/luci-app-mosdns -b v5 package/mosdns
 git clone https://github.com/sbwml/v2ray-geodata package/v2ray-geodata
-git clone https://github.com/sirpdboy/luci-app-adguardhome package/luci-app-adguardhome
 git clone https://github.com/stackia/rtp2httpd package/rtp2httpd
 #git clone https://github.com/eamonxg/luci-theme-aurora.git package/luci-theme-aurora
 #git clone https://github.com/VizzleTF/luci-theme-footstrap.git package/luci-theme-footstrap
-git clone https://github.com/daeuniverse/openwrt-packages.git package/daeuniverse-packages
-extract_pkg "https://github.com/kenzok8/openwrt-packages" "adguardhome" "package/adguardhome"
+git clone https://github.com/kenzok8/openwrt-honk package/honk
 extract_pkg "https://github.com/vernesong/OpenClash" "luci-app-openclash" "package/luci-app-openclash"
 extract_pkg "https://github.com/timsaya/luci-app-bandix" "luci-app-bandix" "package/luci-app-bandix"
 extract_pkg "https://github.com/timsaya/openwrt-bandix" "openwrt-bandix" "package/openwrt-bandix"
