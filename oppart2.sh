@@ -21,6 +21,7 @@ rm -rf feeds/luci/applications/luci-app-ssr-plus
 rm -rf feeds/packages/net/wrtbwmon
 rm -rf feeds/packages/net/adguardhome
 rm -rf feeds/packages/net/mosdns
+rm -rf feeds/packages/net/v2ray-geodata
 # rm -rf ./feeds/packages/net/shadowsocks-libev
 # rm -rf ./feeds/packages/net/shadowsocks-rust
 # rm -rf ./feeds/packages/net/shadowsocksr-libev
